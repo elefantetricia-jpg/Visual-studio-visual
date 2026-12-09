@@ -4,204 +4,423 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Visual Reference Creator</title>
+<meta name="theme-color" content="#101827">
+<title>AI Visual Reference Creator</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101522;color:#f4f5fa;font-family:Arial,sans-serif}
-header{padding:25px 18px;text-align:center;background:#182238}
-header h1{margin:0;color:#8db8ff;font-size:26px}
-header p{color:#b5bfd1;font-size:14px}
-main{max-width:650px;margin:auto;padding:20px}
-h2{font-size:21px}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.mode{background:#202d43;color:white;border:1px solid #43516a;padding:15px 5px;border-radius:12px;font-size:13px}
-.mode.active{background:#315fa9;border-color:#8db8ff}
-label{display:block;margin:18px 0 8px;font-weight:bold}
-input,textarea,select{width:100%;padding:13px;background:#202d43;border:1px solid #52617a;border-radius:9px;color:white;font-size:15px}
-textarea{min-height:90px;resize:vertical}
-.upload{border:2px dashed #637b9f;padding:22px;text-align:center;border-radius:12px}
-.upload input{margin-top:12px}
-#preview{max-width:100%;max-height:280px;margin-top:15px;border-radius:10px;display:none}
-.primary{width:100%;padding:15px;background:#3979d5;border:0;border-radius:10px;color:white;font-size:16px;font-weight:bold;margin-top:22px}
-.secondary{width:100%;padding:13px;background:#28364e;border:1px solid #52617a;border-radius:10px;color:white;margin-top:10px}
-#result{white-space:pre-wrap;line-height:1.6;background:#202d43;padding:15px;border-radius:10px;overflow-wrap:anywhere;margin-top:15px}
-.hidden{display:none}
-footer{text-align:center;color:#8793a8;padding:25px;font-size:12px}
+:root {
+  --bg: #0b1220;
+  --panel: #151f30;
+  --panel2: #1c293d;
+  --text: #f4f6fb;
+  --muted: #aab6c8;
+  --accent: #9b8cff;
+  --accent2: #6e9cff;
+  --border: #304057;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px 14px 45px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+.container { max-width: 760px; margin: auto; }
+header { text-align: center; margin: 12px 0 25px; }
+.logo { font-size: 38px; }
+h1 { font-size: 25px; margin: 8px 0; }
+.subtitle { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 17px;
+  margin-bottom: 15px;
+}
+h2 { font-size: 16px; margin: 0 0 14px; }
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 13px 0 7px;
+}
+input, select, textarea {
+  width: 100%;
+  background: #0d1727;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 14px;
+  outline: none;
+}
+textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+}
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.mode {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  color: white;
+  border-radius: 11px;
+  padding: 13px 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.mode.active {
+  border: 2px solid var(--accent);
+  background: #302a52;
+}
+.mode span { display: block; font-size: 23px; margin-bottom: 5px; }
+.upload {
+  border: 1px dashed #71809a;
+  border-radius: 12px;
+  padding: 20px 12px;
+  text-align: center;
+  background: #101a2a;
+}
+.upload input { border: none; background: transparent; padding: 8px 0; }
+#preview {
+  display: none;
+  width: 100%;
+  max-height: 390px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin-top: 12px;
+  background: #080d16;
+}
+.hint { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.checks { display: grid; gap: 10px; margin-top: 12px; }
+.check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.check input { width: auto; accent-color: var(--accent); }
+button {
+  border: 0;
+  border-radius: 11px;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.primary {
+  width: 100%;
+  color: white;
+  background: linear-gradient(110deg, #8171ee, #548ce8);
+  margin-top: 12px;
+}
+.secondary {
+  background: var(--panel2);
+  color: white;
+  border: 1px solid var(--border);
+  flex: 1;
+}
+.actions { display: flex; gap: 9px; margin-top: 10px; }
+#output {
+  min-height: 250px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.status { color: #a9e7c0; font-size: 12px; margin-top: 10px; }
+footer { text-align: center; color: var(--muted); font-size: 11px; margin-top: 25px; }
+@media(max-width:420px) {
+  body { padding-left: 10px; padding-right: 10px; }
+  .panel { padding: 14px; }
+}
 </style>
 </head>
+
 <body>
+<div class="container">
 
 <header>
-<h1>VISUAL REFERENCE CREATOR</h1>
-<p>AI Visual Studio • Create consistent visual references</p>
+  <div class="logo">🎨</div>
+  <h1>AI Visual Reference Creator</h1>
+  <p class="subtitle">
+    Create detailed AI visual reference prompts for products,
+    characters and cinematic backgrounds.
+  </p>
 </header>
 
-<main>
-<h2>What would you like to create?</h2>
-
-<div class="modes">
-<button class="mode active" onclick="setMode('Product Sheet',this)">📦<br>Product Sheet</button>
-<button class="mode" onclick="setMode('Character Sheet',this)">👤<br>Character Sheet</button>
-<button class="mode" onclick="setMode('Background Sheet',this)">🏡<br>Background Sheet</button>
-</div>
-
-<label>Upload Reference Photo</label>
-<div class="upload">
-Choose your reference image
-<input type="file" id="photo" accept="image/*">
-<img id="preview" alt="Reference preview">
-</div>
-
-<label>Subject Name</label>
-<input id="subject" placeholder="Enter product, character, or background name">
-
-<label>Visual Description</label>
-<textarea id="description" placeholder="Describe the important details, colors, materials, facial features, shape, environment, etc."></textarea>
-
-<label>Style</label>
-<select id="style">
-<option>Ultra-realistic professional photography</option>
-<option>Photorealistic DSLR photography</option>
-<option>Semi-realistic anime</option>
-<option>3D cinematic render</option>
-<option>Luxury commercial advertising</option>
-<option>Fantasy cinematic realism</option>
-</select>
-
-<label>Image Layout</label>
-<select id="layout">
-<option>Vertical 9:16</option>
-<option>Square 1:1</option>
-<option>Landscape 16:9</option>
-</select>
-
-<label>Additional Instructions</label>
-<textarea id="extra" placeholder="Any special requirements or details to preserve?"></textarea>
-
-<button class="primary" onclick="generate()">GENERATE AI PROMPT</button>
-
-<section id="output" class="hidden">
-<h2>Your Generated Prompt</h2>
-<div id="result"></div>
-<button class="secondary" onclick="copyPrompt()">📋 Copy Prompt</button>
+<section class="panel">
+  <h2>1. Choose your creation</h2>
+  <div class="modes">
+    <button class="mode active" data-mode="product" onclick="setMode('product',this)">
+      <span>📦</span>Product Sheet
+    </button>
+    <button class="mode" data-mode="character" onclick="setMode('character',this)">
+      <span>👤</span>Character Sheet
+    </button>
+    <button class="mode" data-mode="background" onclick="setMode('background',this)">
+      <span>🏞️</span>Background Sheet
+    </button>
+  </div>
+  <p class="hint" id="modeHint">
+    Create a product reference sheet with multiple consistent views and details.
+  </p>
 </section>
 
-</main>
+<section class="panel">
+  <h2>2. Upload your reference photo</h2>
+  <div class="upload">
+    <p>📸 Upload your primary visual reference</p>
+    <input type="file" id="photo" accept="image/*">
+    <p class="hint">Use a clear photo. You will also upload this image directly to ChatGPT for visual analysis.</p>
+  </div>
+  <img id="preview" alt="Uploaded reference preview">
+  <button class="secondary" style="width:100%;margin-top:10px" onclick="clearPhoto()">Remove Photo</button>
+</section>
 
-<footer>VISUAL REFERENCE CREATOR • AI PROMPT STUDIO</footer>
+<section class="panel">
+  <h2>3. Describe your subject</h2>
+
+  <label for="name">Subject name / title</label>
+  <input id="name" placeholder="Example: White running shoes">
+
+  <label for="description">Important visual details</label>
+  <textarea id="description" placeholder="Describe colors, shape, materials, facial features, proportions, patterns, logos, distinctive details, or environment..."></textarea>
+
+  <label for="style">Visual style</label>
+  <select id="style">
+    <option>Ultra-realistic professional photography</option>
+    <option>Photorealistic 8K UHD</option>
+    <option>3D product visualization</option>
+    <option>Semi-realistic anime</option>
+    <option>Cinematic realism</option>
+    <option>Clean commercial advertising</option>
+    <option>Fantasy cinematic concept art</option>
+  </select>
+
+  <label for="layout">Reference sheet layout</label>
+  <select id="layout">
+    <option value="Multiple organized panels">Multiple organized panels</option>
+    <option value="Front, side, back and close-up views">Front, side, back and close-up views</option>
+    <option value="Character turnaround and expression views">Character turnaround and expression views</option>
+    <option value="Wide environment views and detail panels">Wide environment views and detail panels</option>
+    <option value="Product hero view and detail panels">Product hero view and detail panels</option>
+  </select>
+
+  <label for="extra">Additional instructions</label>
+  <textarea id="extra" placeholder="Example: Preserve exact product design, no extra accessories, neutral studio background..."></textarea>
+</section>
+
+<section class="panel">
+  <h2>4. Reference sheet requirements</h2>
+  <p class="hint">Select the details you want included.</p>
+  <div class="checks" id="checks">
+    <label class="check"><input type="checkbox" value="Preserve the exact appearance and recognizable details" checked> Preserve exact appearance</label>
+    <label class="check"><input type="checkbox" value="Maintain consistent proportions and design across every panel" checked> Consistency across panels</label>
+    <label class="check"><input type="checkbox" value="Include front, side, back and three-quarter views" checked> Multiple viewing angles</label>
+    <label class="check"><input type="checkbox" value="Include detailed close-up views of important features" checked> Detailed close-ups</label>
+    <label class="check"><input type="checkbox" value="Use a clean professional reference sheet composition" checked> Professional composition</label>
+    <label class="check"><input type="checkbox" value="Avoid unwanted changes, invented details and distortions" checked> Avoid distortions</label>
+    <label class="check"><input type="checkbox" value="Use clear spacing and organized labeled sections"> Organized sections</label>
+  </div>
+
+  <label for="quality">Output quality</label>
+  <select id="quality">
+    <option>Premium, highly detailed, sharp and realistic</option>
+    <option>Professional commercial quality</option>
+    <option>High-detail cinematic quality</option>
+    <option>Clean minimalist reference design</option>
+  </select>
+</section>
+
+<section class="panel">
+  <h2>5. Generate your prompt</h2>
+  <button class="primary" onclick="generatePrompt()">✨ Generate AI Prompt</button>
+</section>
+
+<section class="panel">
+  <h2>6. Your generated prompt</h2>
+  <div id="output" class="hint">Your complete prompt will appear here.</div>
+  <div class="actions">
+    <button class="secondary" onclick="copyPrompt()">📋 Copy Prompt</button>
+    <button class="secondary" onclick="downloadPrompt()">⬇ Save TXT</button>
+  </div>
+  <p id="status" class="status"></p>
+</section>
+
+<section class="panel">
+  <h2>7. How to create your actual image</h2>
+  <ol class="hint" style="line-height:1.8;padding-left:20px">
+    <li>Generate and copy your prompt above.</li>
+    <li>Open ChatGPT and attach your original reference photo.</li>
+    <li>Paste your generated prompt.</li>
+    <li>Ask ChatGPT to create the actual vertical 9:16 reference sheet.</li>
+    <li>Review the generated image and request corrections if needed.</li>
+  </ol>
+  <p class="hint">This website does not automatically analyze or generate images. ChatGPT performs those tasks when you upload your photo here.</p>
+</section>
+
+<footer>AI Visual Reference Creator • Your creative workspace</footer>
+</div>
 
 <script>
-let currentMode="Product Sheet";
-let generatedPrompt="";
+let currentMode = "product";
+let generatedPrompt = "";
 
-function setMode(mode,button){
-currentMode=mode;
-document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
+const modeDescriptions = {
+  product: "Create a product reference sheet with multiple consistent views and details.",
+  character: "Create a consistent character reference sheet with appearance, proportions and multiple views.",
+  background: "Create a cinematic environment reference sheet showing the location and its important details."
+};
+
+function setMode(mode, button) {
+  currentMode = mode;
+  document.querySelectorAll(".mode").forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
+  document.getElementById("modeHint").textContent = modeDescriptions[mode];
+
+  const description = document.getElementById("description");
+  const placeholders = {
+    product: "Describe the product's exact shape, colors, materials, logo, texture, packaging and distinctive details...",
+    character: "Describe the character's face, age appearance, hairstyle, outfit, body proportions, accessories and distinctive features...",
+    background: "Describe the location, architecture, furniture, landscape, objects, atmosphere, colors and environmental details..."
+  };
+  description.placeholder = placeholders[mode];
 }
 
-document.getElementById('photo').addEventListener('change',function(){
-const file=this.files[0];
-if(!file)return;
-const preview=document.getElementById('preview');
-preview.src=URL.createObjectURL(file);
-preview.style.display='block';
+document.getElementById("photo").addEventListener("change", function(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please upload an image file.");
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const preview = document.getElementById("preview");
+    preview.src = e.target.result;
+    preview.style.display = "block";
+  };
+  reader.readAsDataURL(file);
 });
 
-function generate(){
-const subject=document.getElementById('subject').value.trim();
-const description=document.getElementById('description').value.trim();
-const style=document.getElementById('style').value;
-const layout=document.getElementById('layout').value;
-const extra=document.getElementById('extra').value.trim();
-
-if(!subject || !description){
-alert("Please enter a subject name and visual description.");
-return;
+function clearPhoto() {
+  document.getElementById("photo").value = "";
+  document.getElementById("preview").src = "";
+  document.getElementById("preview").style.display = "none";
 }
 
-let panels="";
+function generatePrompt() {
+  const name = document.getElementById("name").value.trim() || "Subject from the uploaded reference image";
+  const description = document.getElementById("description").value.trim() || "Carefully inspect the uploaded reference image and identify its important visual details.";
+  const style = document.getElementById("style").value;
+  const layout = document.getElementById("layout").value;
+  const extra = document.getElementById("extra").value.trim();
+  const quality = document.getElementById("quality").value;
 
-if(currentMode==="Product Sheet"){
-panels=`
-1. Main hero product view.
-2. Front view.
-3. Back view.
-4. Side profile.
-5. Close-up of materials and texture.
-6. Close-up of important details and branding.
-7. Additional product angles.
-8. Accurate scale and proportion reference.`;
-}
-else if(currentMode==="Character Sheet"){
-panels=`
-1. Full-body front view.
-2. Full-body side view.
-3. Full-body back view.
-4. Three-quarter view.
-5. Close-up facial portrait.
-6. Facial expression variations.
-7. Outfit and accessory details.
-8. Hair, styling, and distinguishing features.`;
-}
-else{
-panels=`
-1. Wide establishing view.
-2. Front-facing environment.
-3. Left-side perspective.
-4. Right-side perspective.
-5. Rear perspective.
-6. Architectural and structural details.
-7. Close-up material and texture references.
-8. Lighting and atmosphere reference.`;
-}
+  const selected = Array.from(document.querySelectorAll("#checks input:checked"))
+    .map(input => "• " + input.value)
+    .join("\n");
 
-generatedPrompt=`Create a professional AI ${currentMode.toUpperCase()} using the supplied reference image as the primary visual reference.
+  const titles = {
+    product: "PRODUCT VISUAL REFERENCE SHEET",
+    character: "CHARACTER VISUAL REFERENCE SHEET",
+    background: "ENVIRONMENT / BACKGROUND VISUAL REFERENCE SHEET"
+  };
+
+  const modeInstructions = {
+    product: "Show the exact same product consistently across multiple views. Include its overall silhouette, front, side, back, three-quarter view, materials, texture, labels, logos and important construction details. Do not redesign or alter the product.",
+    character: "Show the same character consistently in every panel. Include a full-body front view, side view, back view, three-quarter view and relevant facial expressions or detail close-ups. Preserve recognizable facial features, hairstyle, outfit, body proportions and accessories.",
+    background: "Show the same environment consistently from useful camera angles. Include an establishing view, alternate perspectives, architecture, layout, furniture, objects, textures, lighting and important environmental details."
+  };
+
+  generatedPrompt = `CREATE THE ACTUAL IMAGE. Do not merely describe it.
+
+Create a professional vertical 9:16 ${titles[currentMode]}.
 
 SUBJECT:
-${subject}
+${name}
+
+PRIMARY VISUAL REFERENCE:
+Use the image attached to this ChatGPT message as the PRIMARY visual reference. Carefully inspect the uploaded image before generating. The reference image takes priority over written descriptions.
 
 VISUAL DESCRIPTION:
 ${description}
 
-REFERENCE ACCURACY:
-Carefully preserve all recognizable details, proportions, shapes, colors, textures, materials, and distinguishing characteristics visible in the reference photo. Do not unnecessarily redesign, replace, or invent important details.
-
-REQUIRED PANELS:
-${panels}
+CREATION INSTRUCTIONS:
+${modeInstructions[currentMode]}
 
 VISUAL STYLE:
 ${style}
 
-COMPOSITION:
-Vertical or selected ${layout} composition. Arrange all reference panels in a clean, organized, professional visual reference board. Maintain consistent subject identity and appearance across every panel.
+SHEET COMPOSITION:
+${layout}
 
-LIGHTING:
-Professional, balanced lighting with clear visibility of important details. Avoid unwanted color casts, excessive shadows, and overexposure.
+REQUIREMENTS:
+${selected || "• Create a clean, professional and consistent reference sheet."}
 
 QUALITY:
-Highly detailed, sharp focus, realistic textures, professional visual presentation, consistent proportions, clean layout, premium reference-sheet quality.
+${quality}. Highly detailed, clean presentation, sharp focus, accurate proportions, professional visual hierarchy and carefully organized panels.
 
 ADDITIONAL INSTRUCTIONS:
 ${extra || "No additional instructions."}
 
-IMPORTANT:
-Maintain visual consistency across every panel. Do not introduce unrelated objects, unnecessary decorations, inaccurate details, or unwanted variations.`;
+ACCURACY RULES:
+- Preserve the subject's recognizable identity and original design.
+- Do not invent or unnecessarily modify important details.
+- Maintain visual consistency across all panels.
+- Avoid distorted anatomy, incorrect proportions, duplicated objects and inconsistent designs.
+- Use a clean, uncluttered composition.
+- Keep the subject clearly visible in every relevant panel.
+- Do not allow labels or decorative graphics to cover important details.
 
-document.getElementById('result').textContent=generatedPrompt;
-document.getElementById('output').classList.remove('hidden');
-document.getElementById('output').scrollIntoView({behavior:'smooth'});
+FINAL OUTPUT:
+One complete, premium-quality vertical 9:16 visual reference sheet. Generate the actual image using the uploaded photo as the primary reference.`;
+
+  document.getElementById("output").textContent = generatedPrompt;
+  document.getElementById("status").textContent = "✓ Prompt generated successfully. Upload your reference photo to ChatGPT and paste this prompt.";
 }
 
-async function copyPrompt(){
-try{
-await navigator.clipboard.writeText(generatedPrompt);
-alert("Prompt copied successfully!");
-}catch(e){
-alert("Please select and copy the generated prompt manually.");
+async function copyPrompt() {
+  if (!generatedPrompt) {
+    alert("Please generate your prompt first.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(generatedPrompt);
+    document.getElementById("status").textContent = "✓ Prompt copied successfully!";
+  } catch (error) {
+    const area = document.createElement("textarea");
+    area.value = generatedPrompt;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    document.getElementById("status").textContent = "✓ Copy attempted. Check your clipboard.";
+  }
 }
+
+function downloadPrompt() {
+  if (!generatedPrompt) {
+    alert("Please generate your prompt first.");
+    return;
+  }
+
+  const blob = new Blob([generatedPrompt], {type: "text/plain"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "AI-Visual-Reference-Prompt.txt";
+  link.click();
+  URL.revokeObjectURL(url);
 }
 </script>
 </body>
-  </html>
-  
+</html>
