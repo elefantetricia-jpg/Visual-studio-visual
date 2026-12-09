@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171923">
+<title>Visual Studio — Reference Creator</title>
+<style>
+:root{--bg:#f5f6fa;--panel:#fff;--ink:#202231;--muted:#73788b;--line:#e7e9f0;--dark:#171923;--accent:#7767e8;--accent2:#a99cff;--soft:#f0edff;--good:#16845b;--shadow:0 12px 34px rgba(28,31,51,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.side{background:var(--dark);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:17px;letter-spacing:.2px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#9b8cff,#5e52c9);display:grid;place-items:center;font-size:19px}.side small{color:#a7aabd}.navlabel{font-size:10px;letter-spacing:1.6px;color:#85899e;font-weight:700;margin:8px 10px}.nav{display:grid;gap:7px}.nav button{width:100%;text-align:left;border:0;color:#c8cada;background:transparent;padding:12px;border-radius:11px;font:inherit;cursor:pointer}.nav button.active,.nav button:hover{background:#2a2c3b;color:#fff}.nav button span{display:inline-block;width:28px}.sidefoot{margin-top:auto;border:1px solid #363849;border-radius:13px;padding:14px;color:#c7c9d5;font-size:12px}.main{padding:28px clamp(18px,4vw,52px) 50px;max-width:1500px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.top h1{font-size:clamp(25px,3vw,34px);line-height:1.15;margin:5px 0 7px;letter-spacing:-.8px}.sub{color:var(--muted);margin:0}.pill{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:30px;color:#5e6274;font-size:12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(310px,.85fr);gap:20px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.card h2{font-size:16px;margin:0;letter-spacing:-.2px}.step{font-size:11px;font-weight:750;color:#8074d8;background:var(--soft);padding:5px 9px;border-radius:30px}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mode{border:1px solid var(--line);background:#fff;border-radius:13px;padding:14px 10px;text-align:left;cursor:pointer;transition:.15s}.mode strong{display:block;font-size:13px;margin:7px 0 3px}.mode small{display:block;color:var(--muted);font-size:11px;line-height:1.35}.mode .ico{font-size:21px}.mode.selected{border-color:var(--accent);background:#f8f6ff;box-shadow:0 0 0 2px #e6e1ff}
+.drop{border:1.5px dashed #c9cbd8;border-radius:15px;padding:24px 16px;text-align:center;background:#fafaff;cursor:pointer}.drop:hover{border-color:var(--accent);background:#f7f5ff}.drop .up{font-size:27px}.drop b{display:block;margin:5px 0}.drop p{margin:0;color:var(--muted);font-size:12px}.drop input{display:none}.previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:9px;margin-top:12px}.preview{position:relative;border-radius:11px;overflow:hidden;aspect-ratio:1;background:#f0f1f5;border:1px solid var(--line)}.preview img{width:100%;height:100%;object-fit:cover}.preview button{position:absolute;right:5px;top:5px;border:0;border-radius:50%;background:#171923d9;color:#fff;width:23px;height:23px;cursor:pointer}
+label{display:block;font-size:12px;font-weight:700;margin:15px 0 7px;color:#44485a}textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px 13px;font:inherit;font-size:13px;outline:none;background:#fff;color:var(--ink)}textarea{min-height:90px;resize:vertical}textarea:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #7767e81c}.hint{color:var(--muted);font-size:11px;margin-top:6px}.checkrow{display:flex;gap:9px;align-items:flex-start;color:#555a6c;font-size:12px;margin-top:14px}.checkrow input{accent-color:var(--accent);margin-top:3px}
+.btn{border:0;border-radius:11px;padding:12px 16px;font:700 13px inherit;cursor:pointer}.primary{background:var(--accent);color:white;box-shadow:0 7px 15px #7767e82b}.primary:hover{background:#6555d7}.secondary{background:#f1f2f7;color:#44485a}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.output{min-height:260px;background:#171923;border-radius:13px;padding:16px;color:#e8e9f2;white-space:pre-wrap;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:560px;overflow:auto}.empty{color:#999daf;text-align:center;padding:65px 15px}.tip{border-radius:13px;background:#f5f3ff;padding:14px;color:#5d568d;font-size:12px;line-height:1.5}.status{font-size:11px;color:var(--good);margin-top:9px;min-height:16px}.footer{text-align:center;color:#9a9dad;font-size:11px;padding:18px}
+@media(max-width:850px){.app{grid-template-columns:1fr}.side{padding:14px 16px;gap:12px}.brand{font-size:15px}.navlabel,.sidefoot,.side>small{display:none}.nav{grid-template-columns:repeat(3,1fr)}.nav button{font-size:12px;text-align:center;padding:9px 4px}.nav button span{display:block;width:auto}.main{padding:22px 14px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.pill{font-size:10px}.card{padding:17px}.modes{gap:7px}.mode{padding:11px 8px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="logo">✦</div><div>VISUAL STUDIO<br><small>REFERENCE CREATOR</small></div></div>
+ <div><div class="navlabel">WORKSPACE</div><div class="nav">
+  <button class="active" onclick="setMode('product',this)"><span>▣</span>Product Sheet</button>
+  <button onclick="setMode('character',this)"><span>◉</span>Character Sheet</button>
+  <button onclick="setMode('background',this)"><span>▧</span>Background Sheet</button>
+ </div></div>
+ <div class="sidefoot">PRIVATE WORKSPACE<br><b>Personal creator</b><br><small>Prompts are created in your browser.</small></div>
+</aside>
+<main class="main">
+ <header class="top"><div><div class="eyebrow">AI visual reference tools</div><h1>Create a reference sheet</h1><p class="sub">Build a detailed prompt from your reference photos.</p></div><div class="pill">✦ Personal workspace</div></header>
+ <div class="grid">
+  <section>
+   <div class="card">
+    <div class="cardhead"><h2>01 · Choose your sheet</h2><span class="step">SELECT MODE</span></div>
+    <div class="modes">
+     <button class="mode selected" data-mode="product" onclick="chooseMode('product')"><div class="ico">📦</div><strong>Product</strong><small>Exact product details</small></button>
+     <button class="mode" data-mode="character" onclick="chooseMode('character')"><div class="ico">👤</div><strong>Character</strong><small>Consistent identity</small></button>
+     <button class="mode" data-mode="background" onclick="chooseMode('background')"><div class="ico">🏡</div><strong>Background</strong><small>Environment details</small></button>
+    </div>
+   </div>
+   <div class="card">
+    <div class="cardhead"><h2>02 · Add reference photos</h2><span class="step">UPLOAD</span></div>
+    <label class="drop" for="files"><div class="up">＋</div><b>Choose photos from your device</b><p>JPG, PNG or WEBP · You can select multiple images</p><input id="files" type="file" accept="image/*" multiple></label>
+    <div class="previews" id="previews"></div>
+    <div class="hint">Your photos are previewed locally in this page. They are not automatically sent to ChatGPT.</div>
+   </div>
+   <div class="card">
+    <div class="cardhead"><h2>03 · Add details</h2><span class="step">OPTIONAL</span></div>
+    <label for="name">Name or subject</label><input id="name" type="text" placeholder="e.g. Floral phone case / Mia / Modern living room">
+    <label for="details">Important details to preserve</label><textarea id="details" placeholder="Describe visible details you want preserved. For products, include exact colors, shape, logos, labels, materials and attachments."></textarea>
+    <label for="style">Visual presentation</label><input id="style" type="text" value="Professional studio reference board, clean neutral background, clear labels, balanced panels">
+    <label class="checkrow"><input id="strict" type="checkbox" checked><span><b>Strict reference lock</b><br>Do not redesign, add, remove, or invent identifying details. If a detail is unclear, leave it unspecified.</span></label>
+    <div class="actions"><button class="btn primary" onclick="generate()">✦ Generate reusable prompt</button><button class="btn secondary" onclick="resetAll()">Reset</button></div>
+   </div>
+  </section>
+  <section>
+   <div class="card">
+    <div class="cardhead"><h2>Generated prompt</h2><span class="step">READY TO USE</span></div>
+    <div class="output" id="output"><div class="empty">Your detailed image-generation prompt will appear here.<br><br>Choose a sheet type, add your reference photos, then generate.</div></div>
+    <div class="actions"><button class="btn primary" onclick="copyPrompt()">Copy prompt</button><button class="btn secondary" onclick="downloadPrompt()">Download .TXT</button></div>
+    <div class="status" id="status" aria-live="polite"></div>
+   </div>
+   <div class="tip"><b>How to create the image in ChatGPT</b><br>After generating the prompt, return to ChatGPT, attach the same original reference photos, paste the prompt, and ask it to create the 9:16 sheet. This website prepares the prompt; it does not generate images or analyze photos with AI by itself.</div>
+   <div class="tip" style="margin-top:12px;background:#f7f8fb;color:#626779"><b>Accuracy reminder</b><br>AI-generated text and tiny product details may still be imperfect. Always compare the result with your original photos before using it.</div>
+  </section>
+ </div>
+ <div class="footer">VISUAL STUDIO · A private prompt-building workspace</div>
+</main>
+</div>
+<script>
+let mode='product', promptText='', files=[];
+const descriptions={
+ product:{title:'PRODUCT VISUAL REFERENCE SHEET',focus:'Preserve the exact product shown in the supplied reference photos. Treat the photos as the only source of truth for the product’s appearance.',panels:'Create a polished vertical 9:16 product reference board with one large primary product view and supporting panels for close-up details, visible materials and textures, colors, packaging or branding only when visible, and additional angles only when supplied. Keep the product prominent and recognizable.',rules:'Do not change the product silhouette, proportions, color, pattern, material appearance, printed text, logo, packaging, attachments, buttons, ports, handles, or other visible details. Do not invent specifications, features, benefits, variants, accessories, or unseen sides.'},
+ character:{title:'CHARACTER VISUAL REFERENCE SHEET',focus:'Maintain the same character identity across every panel, using the supplied photos as the primary visual reference.',panels:'Create a polished vertical 9:16 character reference board with a main full-body view, portrait close-up, and consistent front, side, and back views where supported by the references. Add a small expression or styling panel only when it does not alter identity.',rules:'Preserve recognizable facial structure, proportions, skin appearance, eyes, hairline, hairstyle, body proportions, and supplied outfit or accessories. Do not invent identity details, change age, redesign the face, or introduce unsupported clothing and features.'},
+ background:{title:'ENVIRONMENT & BACKGROUND REFERENCE SHEET',focus:'Maintain one consistent environment based on the supplied reference photos.',panels:'Create a polished vertical 9:16 environment reference board with a main wide view, supporting views of important areas, and close-up details of architecture, furniture, surfaces, decor, and lighting where visible.',rules:'Preserve the layout, architecture, object placement, furniture, materials, colors, lighting direction, weather, and atmosphere shown in the references. Do not add, remove, relocate, or redesign important environmental elements.'}
+};
+function chooseMode(m){mode=m;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('selected',b.dataset.mode===m));document.querySelectorAll('.nav button').forEach((b,i)=>b.classList.toggle('active',['product','character','background'][i]===m));document.getElementById('details').placeholder=m==='product'?'Describe visible product details to preserve: exact colors, shape, logos, labels, materials and attachments.':m==='character'?'Describe identity, hairstyle, outfit, proportions and distinctive visible details to preserve.':'Describe the room, architecture, furniture, object positions, materials and lighting to preserve.'}
+function setMode(m,el){chooseMode(m)}
+document.getElementById('files').addEventListener('change',e=>{for(const f of e.target.files){if(f.type.startsWith('image/'))files.push(f)}renderPreviews();e.target.value='';});
+function renderPreviews(){const p=document.getElementById('previews');p.innerHTML='';files.forEach((f,i)=>{const d=document.createElement('div');d.className='preview';const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt=f.name;const x=document.createElement('button');x.textContent='×';x.type='button';x.setAttribute('aria-label','Remove '+f.name);x.onclick=()=>{files.splice(i,1);renderPreviews()};d.append(im,x);p.append(d)})}
+function generate(){const d=descriptions[mode],name=document.getElementById('name').value.trim(),details=document.getElementById('details').value.trim(),style=document.getElementById('style').value.trim(),strict=document.getElementById('strict').checked;promptText=`Create a professional vertical 9:16 ${d.title}.\n\nSUBJECT: ${name||'The subject shown in the attached reference photo(s).'}\n\nREFERENCE PRIORITY: ${d.focus}\n\nCOMPOSITION: ${d.panels}\n\n${mode.toUpperCase()} ACCURACY RULES: ${d.rules}\n\nUSER-PROVIDED DETAILS: ${details||'Use only details clearly visible in the attached reference photos. Do not guess.'}\n\nVISUAL STYLE: ${style||'Clean professional reference board, clear hierarchy, neutral studio presentation.'}\n\nLAYOUT AND TYPOGRAPHY: Use a clean editorial grid, clear spacing, readable concise labels, realistic visual details, and a restrained professional palette. Do not let decorative graphics overpower the subject. Keep all important content within safe margins.\n\nCAMERA AND QUALITY: High-resolution, crisp focus, realistic materials and textures, accurate proportions, consistent appearance across panels, professional product/character/environment photography.\n\n${strict?'STRICT REFERENCE LOCK: The supplied reference photos override any generic styling instructions. Do not redesign or embellish the subject. If a detail is not visible or cannot be verified, omit it rather than inventing it.':'REFERENCE GUIDANCE: Stay as faithful as possible to the supplied photos and avoid unsupported details.'}\n\nNEGATIVE PROMPT: wrong shape, altered proportions, inaccurate colors, invented branding, misspelled labels, extra accessories, missing parts, inconsistent details between panels, duplicate objects, distorted geometry, blurry details, clutter, watermark, unrelated objects, unsupported claims.\n\nIMPORTANT: Use the original reference photo(s) attached to this ChatGPT message as visual input. This prompt alone does not transmit the photos from the website.`;document.getElementById('output').textContent=promptText;document.getElementById('status').textContent=`Prompt generated · ${files.length} reference photo(s) selected locally.`}
+async function copyPrompt(){if(!promptText){generate()}try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(promptText);document.getElementById('status').textContent='Copied to clipboard.'}else{fallbackCopy()}}catch(e){fallbackCopy()}}
+function fallbackCopy(){const t=document.createElement('textarea');t.value=promptText;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.focus();t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();document.getElementById('status').textContent=ok?'Copied. If paste fails, use Download .TXT.':'Clipboard unavailable here. Please use Download .TXT.'}
+function downloadPrompt(){if(!promptText)generate();const blob=new Blob([promptText],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='visual-reference-prompt.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('status').textContent='Prompt text file downloaded.'}
+function resetAll(){files=[];renderPreviews();document.getElementById('name').value='';document.getElementById('details').value='';document.getElementById('output').innerHTML='<div class="empty">Your detailed image-generation prompt will appear here.</div>';promptText='';document.getElementById('status').textContent='';}
+</script>
+</body>
+</html>
