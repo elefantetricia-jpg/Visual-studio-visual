@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Reference Creator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101522;color:#f4f5fa;font-family:Arial,sans-serif}
+header{padding:25px 18px;text-align:center;background:#182238}
+header h1{margin:0;color:#8db8ff;font-size:26px}
+header p{color:#b5bfd1;font-size:14px}
+main{max-width:650px;margin:auto;padding:20px}
+h2{font-size:21px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.mode{background:#202d43;color:white;border:1px solid #43516a;padding:15px 5px;border-radius:12px;font-size:13px}
+.mode.active{background:#315fa9;border-color:#8db8ff}
+label{display:block;margin:18px 0 8px;font-weight:bold}
+input,textarea,select{width:100%;padding:13px;background:#202d43;border:1px solid #52617a;border-radius:9px;color:white;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+.upload{border:2px dashed #637b9f;padding:22px;text-align:center;border-radius:12px}
+.upload input{margin-top:12px}
+#preview{max-width:100%;max-height:280px;margin-top:15px;border-radius:10px;display:none}
+.primary{width:100%;padding:15px;background:#3979d5;border:0;border-radius:10px;color:white;font-size:16px;font-weight:bold;margin-top:22px}
+.secondary{width:100%;padding:13px;background:#28364e;border:1px solid #52617a;border-radius:10px;color:white;margin-top:10px}
+#result{white-space:pre-wrap;line-height:1.6;background:#202d43;padding:15px;border-radius:10px;overflow-wrap:anywhere;margin-top:15px}
+.hidden{display:none}
+footer{text-align:center;color:#8793a8;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VISUAL REFERENCE CREATOR</h1>
+<p>AI Visual Studio • Create consistent visual references</p>
+</header>
+
+<main>
+<h2>What would you like to create?</h2>
+
+<div class="modes">
+<button class="mode active" onclick="setMode('Product Sheet',this)">📦<br>Product Sheet</button>
+<button class="mode" onclick="setMode('Character Sheet',this)">👤<br>Character Sheet</button>
+<button class="mode" onclick="setMode('Background Sheet',this)">🏡<br>Background Sheet</button>
+</div>
+
+<label>Upload Reference Photo</label>
+<div class="upload">
+Choose your reference image
+<input type="file" id="photo" accept="image/*">
+<img id="preview" alt="Reference preview">
+</div>
+
+<label>Subject Name</label>
+<input id="subject" placeholder="Enter product, character, or background name">
+
+<label>Visual Description</label>
+<textarea id="description" placeholder="Describe the important details, colors, materials, facial features, shape, environment, etc."></textarea>
+
+<label>Style</label>
+<select id="style">
+<option>Ultra-realistic professional photography</option>
+<option>Photorealistic DSLR photography</option>
+<option>Semi-realistic anime</option>
+<option>3D cinematic render</option>
+<option>Luxury commercial advertising</option>
+<option>Fantasy cinematic realism</option>
+</select>
+
+<label>Image Layout</label>
+<select id="layout">
+<option>Vertical 9:16</option>
+<option>Square 1:1</option>
+<option>Landscape 16:9</option>
+</select>
+
+<label>Additional Instructions</label>
+<textarea id="extra" placeholder="Any special requirements or details to preserve?"></textarea>
+
+<button class="primary" onclick="generate()">GENERATE AI PROMPT</button>
+
+<section id="output" class="hidden">
+<h2>Your Generated Prompt</h2>
+<div id="result"></div>
+<button class="secondary" onclick="copyPrompt()">📋 Copy Prompt</button>
+</section>
+
+</main>
+
+<footer>VISUAL REFERENCE CREATOR • AI PROMPT STUDIO</footer>
+
+<script>
+let currentMode="Product Sheet";
+let generatedPrompt="";
+
+function setMode(mode,button){
+currentMode=mode;
+document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+}
+
+document.getElementById('photo').addEventListener('change',function(){
+const file=this.files[0];
+if(!file)return;
+const preview=document.getElementById('preview');
+preview.src=URL.createObjectURL(file);
+preview.style.display='block';
+});
+
+function generate(){
+const subject=document.getElementById('subject').value.trim();
+const description=document.getElementById('description').value.trim();
+const style=document.getElementById('style').value;
+const layout=document.getElementById('layout').value;
+const extra=document.getElementById('extra').value.trim();
+
+if(!subject || !description){
+alert("Please enter a subject name and visual description.");
+return;
+}
+
+let panels="";
+
+if(currentMode==="Product Sheet"){
+panels=`
+1. Main hero product view.
+2. Front view.
+3. Back view.
+4. Side profile.
+5. Close-up of materials and texture.
+6. Close-up of important details and branding.
+7. Additional product angles.
+8. Accurate scale and proportion reference.`;
+}
+else if(currentMode==="Character Sheet"){
+panels=`
+1. Full-body front view.
+2. Full-body side view.
+3. Full-body back view.
+4. Three-quarter view.
+5. Close-up facial portrait.
+6. Facial expression variations.
+7. Outfit and accessory details.
+8. Hair, styling, and distinguishing features.`;
+}
+else{
+panels=`
+1. Wide establishing view.
+2. Front-facing environment.
+3. Left-side perspective.
+4. Right-side perspective.
+5. Rear perspective.
+6. Architectural and structural details.
+7. Close-up material and texture references.
+8. Lighting and atmosphere reference.`;
+}
+
+generatedPrompt=`Create a professional AI ${currentMode.toUpperCase()} using the supplied reference image as the primary visual reference.
+
+SUBJECT:
+${subject}
+
+VISUAL DESCRIPTION:
+${description}
+
+REFERENCE ACCURACY:
+Carefully preserve all recognizable details, proportions, shapes, colors, textures, materials, and distinguishing characteristics visible in the reference photo. Do not unnecessarily redesign, replace, or invent important details.
+
+REQUIRED PANELS:
+${panels}
+
+VISUAL STYLE:
+${style}
+
+COMPOSITION:
+Vertical or selected ${layout} composition. Arrange all reference panels in a clean, organized, professional visual reference board. Maintain consistent subject identity and appearance across every panel.
+
+LIGHTING:
+Professional, balanced lighting with clear visibility of important details. Avoid unwanted color casts, excessive shadows, and overexposure.
+
+QUALITY:
+Highly detailed, sharp focus, realistic textures, professional visual presentation, consistent proportions, clean layout, premium reference-sheet quality.
+
+ADDITIONAL INSTRUCTIONS:
+${extra || "No additional instructions."}
+
+IMPORTANT:
+Maintain visual consistency across every panel. Do not introduce unrelated objects, unnecessary decorations, inaccurate details, or unwanted variations.`;
+
+document.getElementById('result').textContent=generatedPrompt;
+document.getElementById('output').classList.remove('hidden');
+document.getElementById('output').scrollIntoView({behavior:'smooth'});
+}
+
+async function copyPrompt(){
+try{
+await navigator.clipboard.writeText(generatedPrompt);
+alert("Prompt copied successfully!");
+}catch(e){
+alert("Please select and copy the generated prompt manually.");
+}
+}
+</script>
+</body>
+  </html>
+  
